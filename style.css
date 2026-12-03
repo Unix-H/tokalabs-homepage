@@ -1,0 +1,207 @@
+:root {
+  --bg: #000;
+  --fg: #fff;
+  --muted: #8a8a8a;
+  --line: #2a2a2a;
+  --line-hover: #fff;
+  --gutter: 24px;
+  --max: 1080px;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+a:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.site-header,
+main,
+.site-footer {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.site-header nav { display: flex; gap: 28px; }
+
+.site-header nav a { color: var(--muted); }
+.site-header nav a:hover,
+.site-header nav a[aria-current] { color: var(--fg); }
+
+/* Intro */
+.intro {
+  padding: 112px 0 96px;
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Type-out (see script.js). Text stays in the HTML; JS reveals it letter by letter. */
+.js .intro h1,
+.js .intro p { visibility: hidden; }
+.js .intro .typed { visibility: visible; }
+.ch { visibility: hidden; }
+.ch.on { visibility: visible; }
+
+.caret {
+  display: inline-block;
+  width: 0;
+  height: 0.9em;
+  border-left: 2px solid currentColor;
+  margin-right: -2px;
+  vertical-align: -0.08em;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+h1 {
+  margin: 0 0 24px;
+  font-size: clamp(36px, 6vw, 56px);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.intro p {
+  margin: 0;
+  font-size: 19px;
+  color: var(--muted);
+}
+
+/* Sections */
+section { padding-bottom: 96px; }
+
+h2 {
+  margin: 0 0 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Project grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  transition: border-color 0.12s;
+}
+
+.card:hover { border-color: var(--line-hover); }
+
+.card-name {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.card-desc {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.card-link {
+  margin-top: auto;
+  padding-top: 24px;
+  font-size: 14px;
+}
+
+/* Footer */
+.site-footer {
+  padding-top: 24px;
+  padding-bottom: 40px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Load animation */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.site-header,
+#projects h2,
+.card,
+.site-footer {
+  opacity: 0;
+  animation: rise 0.6s cubic-bezier(0.2, 0.6, 0.2, 1) forwards;
+}
+
+.site-header  { animation-delay: 0s; }
+#projects h2  { animation-delay: 0.3s; }
+.card:nth-child(1) { animation-delay: 0.4s; }
+.card:nth-child(2) { animation-delay: 0.46s; }
+.card:nth-child(3) { animation-delay: 0.52s; }
+.card:nth-child(4) { animation-delay: 0.58s; }
+.card:nth-child(5) { animation-delay: 0.64s; }
+.card:nth-child(6) { animation-delay: 0.7s; }
+.card:nth-child(n+7) { animation-delay: 0.76s; }
+.site-footer  { animation-delay: 0.9s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  #projects h2,
+  .card,
+  .site-footer {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  :root { --gutter: 16px; }
+  .grid { grid-template-columns: 1fr; }
+  .intro { padding: 72px 0 64px; }
+  section { padding-bottom: 64px; }
+}
