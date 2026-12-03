@@ -21,18 +21,37 @@
   var CARET_LINGER = 1500; // how long the caret blinks after the last line
 
   function prepare(el) {
+    // Keep the class of any inline span (e.g. coloured parts of the wordmark).
+    var parts = [];
+    el.childNodes.forEach(function (node) {
+      if (node.nodeName.toLowerCase() === 'svg') { parts.push({ node: node }); return; }
+      parts.push({ text: node.textContent, cls: node.nodeType === 1 ? node.className : '' });
+    });
     var text = el.textContent.trim();
-    el.setAttribute('aria-label', text);
+    if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', text);
     el.textContent = '';
     var chars = [];
-    for (var i = 0; i < text.length; i++) {
-      var s = document.createElement('span');
-      s.className = 'ch';
-      s.setAttribute('aria-hidden', 'true');
-      s.textContent = text.charAt(i);
-      el.appendChild(s);
-      chars.push(s);
-    }
+    parts.forEach(function (p, pi) {
+      if (p.node) {
+        var w = document.createElement('span');
+        w.className = 'ch';
+        w.appendChild(p.node);
+        el.appendChild(w);
+        chars.push(w);
+        return;
+      }
+      var t = p.text;
+      if (pi === 0) t = t.replace(/^\s+/, '');
+      if (pi === parts.length - 1) t = t.replace(/\s+$/, '');
+      for (var i = 0; i < t.length; i++) {
+        var s = document.createElement('span');
+        s.className = 'ch' + (p.cls ? ' ' + p.cls : '');
+        s.setAttribute('aria-hidden', 'true');
+        s.textContent = t.charAt(i);
+        el.appendChild(s);
+        chars.push(s);
+      }
+    });
     el.classList.add('typed');
     return chars;
   }
