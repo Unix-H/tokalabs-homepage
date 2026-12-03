@@ -1,9 +1,11 @@
 :root {
-  --bg: #000;
-  --fg: #fff;
-  --muted: #8a8a8a;
-  --line: #2a2a2a;
-  --line-hover: #fff;
+  --bg: #0e0e10;
+  --fg: #f3f3f1;
+  --accent: #2cff8a;
+  --muted: #88888d;
+  --line: #26262a;
+  --line-hover: #2cff8a;
+  --display: "Comfortaa", "Nunito", sans-serif;
   --gutter: 24px;
   --max: 1080px;
 }
@@ -16,7 +18,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -25,7 +27,7 @@ body {
 a { color: inherit; text-decoration: none; }
 
 a:focus-visible {
-  outline: 2px solid var(--fg);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -49,16 +51,22 @@ main,
 }
 
 .logo {
-  font-weight: 600;
-  font-size: 17px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 20px;
   letter-spacing: -0.01em;
 }
+
+.o { display: inline-block; height: 0.56em; width: 0.56em; vertical-align: baseline; margin: 0 0.02em; }
+
+.g { color: var(--accent); }
+.d { color: var(--muted); font-weight: 300; }
 
 .site-header nav { display: flex; gap: 28px; }
 
 .site-header nav a { color: var(--muted); }
 .site-header nav a:hover,
-.site-header nav a[aria-current] { color: var(--fg); }
+.site-header nav a[aria-current] { color: var(--accent); }
 
 /* Intro */
 .intro {
@@ -79,7 +87,7 @@ main,
   display: inline-block;
   width: 0;
   height: 0.9em;
-  border-left: 2px solid currentColor;
+  border-left: 2px solid var(--accent);
   margin-right: -2px;
   vertical-align: -0.08em;
   animation: blink 1s steps(1) infinite;
@@ -91,9 +99,12 @@ h1 {
   margin: 0 0 24px;
   font-size: clamp(36px, 6vw, 56px);
   line-height: 1.08;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
+
+h1.wordmark { font-size: clamp(44px, 9vw, 88px); }
 
 .intro p {
   margin: 0;
@@ -123,6 +134,7 @@ h2 {
 }
 
 .card {
+  border-radius: 14px;
   display: flex;
   flex-direction: column;
   min-height: 200px;
@@ -134,8 +146,9 @@ h2 {
 .card:hover { border-color: var(--line-hover); }
 
 .card-name {
+  font-family: var(--display);
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
 
@@ -148,6 +161,7 @@ h2 {
   margin-top: auto;
   padding-top: 24px;
   font-size: 14px;
+  color: var(--accent);
 }
 
 /* Footer */
