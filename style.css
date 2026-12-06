@@ -50,17 +50,8 @@ main,
   border-bottom: 1px solid var(--line);
 }
 
-.logo {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: -0.01em;
-}
-
-.o { display: inline-block; height: 0.56em; width: 0.56em; vertical-align: baseline; margin: 0 0.02em; }
-
-.g { color: var(--accent); }
-.d { color: var(--muted); font-weight: 300; }
+.logo { display: block; }
+.logo .wm { display: block; height: 22px; width: auto; }
 
 .site-header nav { display: flex; gap: 28px; }
 
@@ -76,24 +67,18 @@ main,
   text-align: center;
 }
 
-/* Type-out (see script.js). Text stays in the HTML; JS reveals it letter by letter. */
-.js .intro h1,
+/* Word reveal (see script.js). Text stays in the HTML; JS reveals it word by word. */
+.js .intro h1:not(.wordmark),
 .js .intro p { visibility: hidden; }
-.js .intro .typed { visibility: visible; }
-.ch { visibility: hidden; }
-.ch.on { visibility: visible; }
 
-.caret {
-  display: inline-block;
-  width: 0;
-  height: 0.9em;
-  border-left: 2px solid var(--accent);
-  margin-right: -2px;
-  vertical-align: -0.08em;
-  animation: blink 1s steps(1) infinite;
-}
-
-@keyframes blink { 50% { opacity: 0; } }
+/* Hero wordmark. The SVG in the HTML is the finished logo; script.js draws it in
+   on the first visit of a session. Hidden until the script has set the first frame. */
+.js .wordmark .wm { visibility: hidden; }
+.js .wordmark.ready .wm { visibility: visible; }
+.js .intro h1.typed,
+.js .intro p.typed { visibility: visible; }
+.w { display: inline-block; opacity: 0; transform: translateY(6px); transition: opacity 0.35s ease-out, transform 0.35s ease-out; }
+.w.on { opacity: 1; transform: none; }
 
 h1 {
   margin: 0 0 24px;
@@ -104,13 +89,16 @@ h1 {
   letter-spacing: -0.02em;
 }
 
-h1.wordmark { font-size: clamp(44px, 9vw, 88px); }
+h1.wordmark { margin-bottom: 32px; font-size: 0; line-height: 0; }
+.wordmark .wm { display: block; width: min(100%, 600px); height: auto; margin: 0 auto; overflow: visible; }
 
 .intro p {
   margin: 0;
   font-size: 19px;
   color: var(--muted);
 }
+
+.text-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Sections */
 section { padding-bottom: 96px; }
