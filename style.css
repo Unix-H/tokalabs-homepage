@@ -22,6 +22,11 @@ body {
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  /* fill the screen exactly: header on top, footer at the bottom, content centered between */
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -34,6 +39,7 @@ a:focus-visible {
 .site-header,
 main,
 .site-footer {
+  width: 100%;
   max-width: var(--max);
   margin: 0 auto;
   padding-left: var(--gutter);
@@ -68,9 +74,17 @@ main,
 .site-header nav a:hover,
 .site-header nav a[aria-current] { color: var(--accent); }
 
+/* the middle grows to fill the screen and keeps its content centered */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 /* Intro */
 .intro {
-  padding: 112px 0 96px;
+  padding: clamp(32px, 9vh, 112px) 0 clamp(32px, 8vh, 96px);
   max-width: 680px;
   margin: 0 auto;
   text-align: center;
@@ -113,7 +127,7 @@ h1.wordmark { font-size: clamp(44px, 9vw, 88px); }
 }
 
 /* Sections */
-section { padding-bottom: 96px; }
+section { padding-bottom: clamp(32px, 8vh, 96px); }
 
 h2 {
   margin: 0 0 24px;
@@ -206,6 +220,33 @@ h2 {
     opacity: 1;
     animation: none;
   }
+}
+
+/* Full HD (1920x1080) and up: wider layout and bigger type so the page fills the screen */
+@media (min-width: 1600px) {
+  :root { --max: 1440px; --gutter: 40px; }
+  .site-header { padding-top: 36px; padding-bottom: 36px; }
+  .logo { font-size: 24px; }
+  .site-header nav { gap: 36px; font-size: 18px; }
+  h1.wordmark { font-size: 128px; }
+  .intro { max-width: 900px; }
+  .intro p { font-size: 24px; }
+  h2 { font-size: 15px; margin-bottom: 28px; }
+  .grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .card { min-height: 240px; padding: 28px; border-radius: 16px; }
+  .card-name { font-size: 22px; }
+  .card-desc { font-size: 18px; }
+  .card-link { font-size: 16px; }
+  .site-footer { padding-top: 28px; padding-bottom: 44px; font-size: 16px; }
+}
+
+/* short laptop screens (e.g. 1366x768): tighten the vertical spacing so it still fits without scrolling */
+@media (max-height: 800px) and (min-width: 861px) {
+  .site-header { padding-top: 20px; padding-bottom: 20px; }
+  .intro { padding: 24px 0 24px; }
+  h1 { margin-bottom: 16px; }
+  section { padding-bottom: 28px; }
+  .site-footer { padding-top: 18px; padding-bottom: 24px; }
 }
 
 /* Responsive */
